@@ -9,7 +9,7 @@
 <meta property="og:description" content="Building LLM systems that work in production: agentic RAG, LLM inference that holds up under load, and tool-calling agents.">
 <meta property="og:image" content="https://prateekjanagouda.github.io/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Prateek Janagouda, ML Engineer: building LLM systems that work in production">
+<meta property="og:image:alt" content="A toy 3D world with a cartoon Prateek Janagouda driving a yellow car past giant letters of his name">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://prateekjanagouda.github.io/">
 <!-- structured data: lets search engines and AI assistants read who this is without running the animations -->
@@ -24,877 +24,223 @@
  "knowsAbout":["Large language models","Retrieval-augmented generation","Agentic RAG","AI agents","Tool calling","LLM inference","vLLM","Vector search","Qdrant","Embeddings","Reranking","Evaluation of LLM systems","Python","FastAPI","PostgreSQL","Java","Spring Boot","Docker","Kubernetes"],
  "sameAs":["https://www.linkedin.com/in/prateek-janagouda","https://github.com/PrateekJanagouda"]}
 </script>
+<meta name="theme-color" content="#ffb1cb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;900&family=Spline+Sans+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: one light, glowing world. A 3D avatar standing inside a kinetic name, then scroll-scrubbed statements,
-   drifting soft shapes, a 3D ring of projects, and a quiet contact. Single light look by choice. */
-:root{
-  --paper:#f3f1f9;      /* pale lavender paper */
-  --paper-2:#f7f6fb;
-  --ink:#17161c;
-  --mute:#7a7590;
-  --faint:#c4bfd6;
-  --violet:#8f7cff;     /* signal */
-  --lav:#ddd5ff;        /* glow */
-  --f-name:"Anybody","Arial Narrow",system-ui,sans-serif;
-  --f-sans:"Manrope","Segoe UI",system-ui,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --gut:clamp(16px,4vw,56px);
-  color-scheme:light;
-}
-*{box-sizing:border-box}
+/* The toy world sets the palette: wine ink, cream paper, and yellow only for evidence. */
+:root{color-scheme:light;--room:#ffb1cb;--bg:#fff8ee;--ink:#4a0a2b;--soft:#7d4a63;--line:#ecd3cb;--tint:#ffe3ea;--hi:#ffc928;--coral:#ff5a1f;--no:#c2180c;--deep:#4a0a2b;
+  --sans:Gabarito,"Trebuchet MS",Arial,sans-serif;--mono:"Spline Sans Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip;transition:background-color .6s,color .6s}
 [hidden]{display:none!important}
-html{background:var(--paper)}
-body{background:var(--paper);color:var(--ink);font:500 1rem/1.55 var(--f-sans);overflow-x:hidden}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--violet);color:#fff}
-:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{font-weight:900;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.band{padding-inline:max(5vw,18px)}.in{max-width:1240px;margin-inline:auto}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;min-height:48px;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--coral);color:#4a0a2b}
+.go{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:26px;font-weight:600}
 
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.vignette{position:fixed;inset:0;z-index:60;pointer-events:none;box-shadow:inset 0 0 90px 26px rgba(221,213,255,.7)}
+#film{position:relative;height:auto;background:var(--room)}#film.live{height:1150vh}
+.pin{position:relative;overflow:hidden}.live .pin{position:sticky;top:0;height:100vh;height:100svh}
+#stage{display:none}.live #stage{display:block;position:absolute;inset:0}#stage canvas{display:block}
+.nav{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:0 28px;padding:16px max(4vw,18px);font-weight:600}
+.nav a{padding-block:10px;text-decoration:none}.live .nav{gap:0 8px}.live .nav a{background:var(--room);border-radius:999px;padding:9px 14px}.live .nav a:first-child{margin-left:-14px}.nav a:first-child{margin-right:auto;font-weight:900}.nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.cap{padding:20px max(4vw,18px)}.live .cap{position:absolute;z-index:2;left:max(4vw,18px);bottom:max(9vh,76px);padding:0;width:min(540px,42vw);opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2),visibility .35s}
+.live .cap.on{opacity:1;visibility:visible;transform:none}
+.cap h1,.cap h2{font-size:clamp(38px,5.6vw,88px);line-height:.9}.cap p{font-size:clamp(18px,1.55vw,23px);line-height:1.35;font-weight:500;margin-top:16px;max-width:25em}
+#auto{position:absolute;z-index:3;right:max(4vw,18px);bottom:26px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:46px;font-weight:600}#auto:hover{background:#fff;color:var(--ink)}#film:not(.live) #auto{display:none}
 
-/* ---------- loader ---------- */
-.loader{position:fixed;inset:0;z-index:100;background:#9d99ab;display:grid;place-items:center;
-  animation:ldBg .3s ease .45s forwards, ldOut .6s cubic-bezier(.76,0,.24,1) .7s forwards}
-.loader .bar{position:absolute;left:0;top:0;height:4px;width:0;background:var(--lav);animation:ldBar .55s cubic-bezier(.4,0,.2,1) forwards}
-.loader .ln{font:700 .95rem var(--f-sans);color:var(--lav);display:flex;align-items:center;gap:.5rem;letter-spacing:-.01em}
-.loader .ln i{width:6px;height:6px;border-radius:50%;background:var(--violet)}
-@keyframes ldBar{to{width:100%}}
-@keyframes ldBg{to{background:var(--lav)}}
-@keyframes ldOut{to{clip-path:inset(0 0 100% 0)}}
-.loader{clip-path:inset(0 0 0 0)}
-.loader .ln{animation:ldTxt .3s ease .45s forwards}
-@keyframes ldTxt{to{color:var(--violet)}}
+.case{padding-block:clamp(56px,8vw,124px)}
+.case .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.case h2,.more h2,.bg h2,.end h2{font-size:clamp(34px,4.2vw,60px)}
+.kind{margin:12px 0 24px;color:var(--soft)}
+.copy p+p{margin-top:16px}.copy p{max-width:60ch}.with{font-size:15px;color:var(--soft);margin-top:22px!important}
+.dark{background:var(--deep);color:#fff}.dark .kind,.dark .with,.dark figcaption{color:#f3bccf}
+.wide .in{grid-template-columns:minmax(0,1fr);gap:clamp(32px,4vw,56px)}.wide .copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,6vw,96px)}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:16px}
 
-/* ---------- nav ---------- */
-.nav{position:fixed;left:0;right:0;top:0;z-index:70;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:calc(1.1rem + env(safe-area-inset-top,0px)) var(--gut) 1rem}
-.brand{justify-self:start;font:800 1rem var(--f-sans);letter-spacing:-.02em;color:var(--ink);background:rgba(255,255,255,.62);padding:.55rem .9rem;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;gap:.35rem}
-.brand i{width:6px;height:6px;border-radius:50%;background:var(--violet)}
-.pills{display:flex;gap:.35rem;align-items:center}
-.pill-a{font:700 .8rem var(--f-sans);padding:.55rem .9rem;border-radius:999px;background:rgba(255,255,255,.62);color:var(--ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .25s,transform .25s}
-.pill-a:hover{background:var(--violet);color:#fff;transform:translateY(-1px)}
-.logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;font:900 .95rem var(--f-name);font-stretch:70%;color:var(--violet);letter-spacing:-.04em}
-.nav .right{justify-self:end}
-@media (max-width:720px){.nav{grid-template-columns:1fr auto}.nav .mid{display:none}.nav .right .pill-a:not(:first-child){display:none}}
+.ask{background:var(--room);border-radius:20px;padding:clamp(20px,2.6vw,36px);transition:background-color .6s}
+.ask label{font-weight:700;display:block;margin-bottom:8px}
+.ask form{display:flex;border-bottom:3px solid var(--ink)}
+.ask input{flex:1;border:0;background:none;font-size:clamp(18px,1.6vw,22px);font-weight:500;padding:8px 0;height:52px;outline:0}
+.ask form:focus-within{border-color:var(--coral)}
+.ask form button{border:0;background:none;font-weight:700;padding:0 4px 0 16px}.ask form button:hover{text-decoration:underline}
+.ans{min-height:178px;padding-top:20px}
+.ans q{display:block;quotes:none;font-size:clamp(18px,1.6vw,22px);line-height:1.45;font-weight:500}
+mark{color:#4a0a2b;background:linear-gradient(var(--hi),var(--hi)) 0 60%/100% 100% no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.06em .12em;margin-inline:-.12em}
+.ans mark{animation:sweep .5s ease-out}@keyframes sweep{from{background-size:0 100%}}
+.from{margin-top:12px;font-weight:600}.none{font-size:clamp(18px,1.6vw,22px);font-weight:700;color:var(--no)}
+.next{list-style:none;margin-top:16px;font-size:15px;color:var(--soft)}
+.next li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding-block:4px}
+.next i{height:6px;border-radius:3px;background:var(--bg);display:block}.next i b{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.next a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}.next a:hover{text-decoration:underline}
+.try{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:14px}
+.try button{border:0;background:none;padding:10px 0;font-size:15px;text-decoration:underline;text-underline-offset:.2em;text-align:left}.try button:hover{color:var(--no)}
+.how{font-size:14px;color:var(--soft);margin-top:8px}
 
-/* ---------- hero: 3D avatar standing in the gap of the name, tilting with the cursor ---------- */
-.hero{position:relative;z-index:2;height:100svh;min-height:600px;overflow:hidden;perspective:1400px}
-.fx{position:absolute;inset:0;pointer-events:none}.fx.back{z-index:1}.fx.front{z-index:4}
-.glow{position:absolute;left:50%;top:48%;width:min(78vw,900px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(143,124,255,.42) 0%,rgba(190,176,255,.28) 32%,rgba(221,213,255,0) 66%);filter:blur(10px);will-change:transform;
-  animation:glowIn 1.4s ease .6s both}
-@keyframes glowIn{from{opacity:0;scale:.7}}
-.ring3d{position:absolute;left:50%;top:44%;width:min(56vw,640px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
-  border:1.5px solid rgba(143,124,255,.28);transform:rotateX(72deg);animation:spin 18s linear infinite, glowIn 1.4s ease .8s both}
-.ring3d.r2{width:min(68vw,780px);border-style:dashed;border-color:rgba(143,124,255,.2);animation-duration:30s;animation-direction:reverse}
-.ring3d::after{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--violet);box-shadow:0 0 14px var(--violet)}
-@keyframes spin{to{transform:rotateX(72deg) rotateZ(360deg)}}
-.av{position:absolute;z-index:3;left:50%;bottom:0;height:min(90svh,980px);aspect-ratio:886/1100;translate:-50% 0;transform-style:preserve-3d;will-change:transform}
-.av-in{position:absolute;inset:0;animation:avIn 1.2s cubic-bezier(.2,.8,.1,1) .75s both}
-@keyframes avIn{from{opacity:0;transform:translateY(16%) scale(.94);filter:blur(10px)}}
-.av-tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.av-breathe{position:absolute;inset:0;transform-origin:50% 100%;animation:breathe 4.2s ease-in-out infinite}
-@keyframes breathe{50%{transform:translateY(-.6%) scale(1.006,1.01)}}
-.av-bob{position:absolute;inset:0;transform-origin:50% 100%;cursor:pointer}
-.av.hi .av-bob{animation:hi .9s cubic-bezier(.3,.7,.2,1)}
-@keyframes hi{30%{transform:rotate(-1.6deg) translateY(-1.2%)}65%{transform:rotate(.9deg)}}
-.pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 30px 40px rgba(60,40,140,.28));transition:opacity .28s ease;user-select:none;-webkit-user-drag:none}
-.pose.wave{opacity:0}
-.av.hi .pose.wave{opacity:1}.av.hi .pose.idle{opacity:0}
-.chipf{position:absolute;z-index:4;font:500 .72rem var(--f-mono);color:#5b4dd6;background:rgba(255,255,255,.72);border:1px solid rgba(143,124,255,.22);padding:.38rem .65rem;border-radius:999px;
-  box-shadow:0 10px 30px -12px rgba(90,70,190,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;pointer-events:none;will-change:transform;
-  animation:chipIn .8s cubic-bezier(.2,.8,.1,1) both;animation-delay:calc(1.3s + var(--k)*.12s)}
-.chipf b{color:var(--ink);font-weight:500}
-.chipf i{display:block;font-style:normal;animation:float var(--t,6s) ease-in-out infinite}
-@keyframes chipIn{from{opacity:0;scale:.6}}
-@keyframes float{50%{transform:translateY(-10px)}}
-.ai-tag{position:absolute;z-index:4;right:var(--gut);top:calc(clamp(6rem,17vh,10rem) + 7.6rem);font:500 .64rem var(--f-mono);color:var(--mute);background:rgba(255,255,255,.6);padding:.3rem .6rem;border-radius:999px;white-space:nowrap}
-.hero .lead{position:absolute;z-index:4;left:var(--gut);top:clamp(6rem,17vh,10rem);font:800 clamp(1.25rem,2.3vw,1.9rem)/1.08 var(--f-sans);letter-spacing:-.025em;color:var(--ink);max-width:11em}
-.hero .lead em{font-style:normal;color:var(--violet)}
-.hero .facts{position:absolute;z-index:4;right:var(--gut);top:clamp(6rem,17vh,10rem);text-align:right;font:500 .78rem/1.7 var(--f-mono);color:var(--mute)}
-.hero .facts b{color:var(--ink);font-weight:700}
-.hero .facts .open{display:inline-flex;align-items:center;gap:.45rem;margin-top:.5rem;padding:.35rem .7rem;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 6px 20px -10px rgba(90,70,190,.4)}
-.hero .facts .open::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.2)}
-.name{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(4.4rem,11vh,7rem);margin:0;display:flex;align-items:flex-end;justify-content:space-between;
-  font-family:var(--f-name);font-weight:800;line-height:.78;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;font-size:clamp(3rem,12vw,12rem)}
-.name #w2{color:var(--violet)}
-.name .w{display:inline-flex;overflow:hidden;padding-block:.05em .02em}
-.name .w span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.1,1) forwards;animation-delay:calc(.85s + var(--i)*35ms)}
-@keyframes rise{to{transform:none}}
-.inset{flex:1 1 auto;min-width:0}  /* the gap the avatar stands in */
-.hero .role{position:absolute;z-index:4;right:var(--gut);bottom:clamp(1.6rem,4.5vh,2.6rem);font:800 clamp(1.05rem,2vw,1.6rem)/1 var(--f-sans);letter-spacing:-.02em;color:var(--ink)}
-.hero .ctas{position:absolute;z-index:4;left:var(--gut);bottom:clamp(1.3rem,4vh,2.3rem);display:flex;gap:.5rem;flex-wrap:wrap}
-@media (max-width:720px){
-  .hero .lead,.hero .facts,.hero .shape,.ring3d.r2,.fx.front{display:none}  /* chips would sit on the face at this width */
-  .av{bottom:auto;top:4.6rem;height:calc(100svh - 4.6rem - 15.6rem);min-height:300px;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-  .glow{top:34%;width:120vw}.ring3d{top:30%;width:86vw}
-  .name{flex-direction:column;align-items:stretch;bottom:9.4rem;font-size:22vw}
-  .inset{display:none}
-  .hero .role{left:var(--gut);right:auto;bottom:5.4rem;font-size:1rem}
-  .hero .ctas{bottom:1.4rem}
-  .ai-tag{display:none}
-}
-/* ---------- shared ---------- */
-section{position:relative;z-index:2}
-.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--gut)}
-.eyebrow{font:500 .75rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.diff{font:400 clamp(13px,1.15vw,16px)/1.75 var(--mono);overflow-x:auto}.diff pre{margin:0;font:inherit;min-width:max-content}
+.diff span{display:block;padding-inline:14px}.diff .d{color:#ff9a8c}.diff .a{background:var(--hi);color:#4a0a2b;font-weight:600}.diff .c{color:#f3bccf}
+.diff .t{font:700 15px/1.4 var(--sans);padding:0 14px 8px}.diff pre+pre{margin-top:26px;padding-top:22px;border-top:1px solid #7b2f55}
 
-/* ---------- statement ---------- */
-.statement{padding-block:clamp(7rem,18vh,12rem) clamp(5rem,12vh,8rem)}
-.big{font:800 clamp(2.4rem,6.6vw,6.2rem)/1.02 var(--f-sans);letter-spacing:-.045em;margin:0;max-width:12.5em;color:#8d889e;text-wrap:balance}
-.big .wd{display:inline-block;opacity:.22;will-change:opacity}
-.big .chip{background:var(--violet);color:#fff;border-radius:999px;padding:0 .32em .06em;margin-inline:-.04em}
-.big .hl{color:var(--violet)}
-.statement .sub{margin-top:2.2rem;max-width:30em;color:var(--mute);font-size:1.08rem}
+.lanes{display:grid;gap:26px}.lanes h3{font-size:20px;letter-spacing:-.01em;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:10px}.lanes h3 span{font-weight:500}
+.lane{position:relative;height:clamp(22px,2.6vw,32px);margin-bottom:4px;background:var(--tint);border-radius:6px}
+.lane i{position:absolute;inset-block:0;background:#8c2a5c;color:#fff;font:600 13px/1 var(--sans);display:grid;place-items:center;border-radius:6px;box-shadow:inset -2px 0 var(--bg)}
+.hot .lane i{background:var(--hi);color:#4a0a2b}
+.simrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px}
+.simrow button{background:none;border:2px solid var(--ink);border-radius:10px;padding:9px 16px;min-height:44px;font-weight:600}.simrow button:hover{background:var(--ink);color:var(--bg)}
+.simrow figcaption{margin:0;flex:1 1 260px}
 
-/* soft shapes */
-.shape{position:absolute;pointer-events:none;will-change:transform}
-.s-sphere{border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#e7e1ff 18%,#b6a8f7 55%,#a497f0 85%,#9a8ce8 100%);box-shadow:0 30px 60px -20px rgba(143,124,255,.35)}
-.s-pill{border-radius:999px;background:radial-gradient(ellipse at 35% 25%,#fff 0%,#ece7ff 22%,#c3b8f8 55%,#ada1f2 100%);box-shadow:0 30px 60px -24px rgba(143,124,255,.35)}
-.s-hex{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:radial-gradient(circle at 30% 25%,#fff 0%,#e5dfff 25%,#a99bf2 65%,#a093ec 100%)}
-.s-cube{border-radius:22%;background:linear-gradient(145deg,#f7f5ff 0%,#cfc6fa 45%,#b3a8f5 100%);box-shadow:0 30px 50px -22px rgba(143,124,255,.4)}
-.s-dot{border-radius:999px;background:var(--violet)}
-.s-ring{border-radius:50%;border:clamp(10px,1.6vw,20px) solid #d9d2fd;box-shadow:inset 0 4px 10px rgba(143,124,255,.15)}
+.more{padding-bottom:clamp(56px,7vw,110px)}.more h2{margin-bottom:18px}
+.proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 110px;gap:10px clamp(20px,4vw,64px);padding-block:26px;border-top:1px solid var(--line);align-items:baseline}
+.proj h3{font-size:clamp(24px,2.2vw,30px)}.proj a{font-weight:600;padding-block:8px}
+.bg{background:var(--tint);padding-block:clamp(48px,6vw,92px);transition:background-color .6s}
+.bg .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(30px,6vw,96px)}
+.bg p{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:62ch}.bg p+p{margin-top:16px}
+.end{background:var(--coral);color:#4a0a2b;padding-block:clamp(56px,7vw,110px) 28px}.end .btn{background:#4a0a2b;color:#fff}.end .btn:hover{background:#fff;color:#4a0a2b}.end :focus-visible{outline-color:#4a0a2b}
+.end .mail{display:block;font-weight:700;letter-spacing:-.04em;font-size:clamp(20px,5vw,72px);line-height:1.15;margin:20px 0 24px;overflow-wrap:anywhere}
+.end .foot{margin-top:clamp(44px,6vw,90px);font-size:15px}
 
-/* ---------- title fill ---------- */
-.titlefill{padding-block:clamp(4rem,10vh,7rem) clamp(2rem,6vh,4rem)}
-.tf{font:800 clamp(2.4rem,6.4vw,6rem)/1 var(--f-sans);letter-spacing:-.045em;margin:0;text-wrap:balance}
-.tf .a{color:#8d889e}
-.tf .b{color:var(--faint)}
+@media(max-width:900px){.case .in,.wide .copy,.bg .in{grid-template-columns:minmax(0,1fr)}.wide .copy p{margin-top:16px}.proj{grid-template-columns:minmax(0,1fr)}
+  .nav{gap:0 18px;padding-block:8px}.nav a:first-child{flex:1 0 100%}.live .nav{gap:0}.live .nav a{padding:9px 9px}.live .nav a:first-child{margin-left:-9px}.live .nav a:nth-child(2){margin-left:-9px}.live .cap{width:auto;right:18px;bottom:86px}.cap h1,.cap h2{font-size:clamp(36px,10.5vw,60px)}#auto{left:18px;right:auto;bottom:20px}}
+@media(max-width:860px) and (max-height:700px){.cap p{font-size:16px;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header id="film" data-sec="Introduction"><div class="pin">
+  <nav class="nav" aria-label="Main"><a href="#top">Prateek Janagouda</a><a href="#work">Work</a><a href="#background">Background</a><a href="resume.pdf">Resume</a><a href="#contact">Contact</a></nav>
+  <div id="stage" aria-hidden="true"></div>
+  <div class="cap on" id="top"><h1>Hi, I'm Prateek. Hop in.</h1><p class="s">I'm a machine learning engineer at Synchronoss, based in Bangalore. I build LLM systems that have to show their evidence.</p></div>
+  <div class="cap"><h2>Answers that show the source</h2><p>My codebase Q&amp;A agent finds the exact page that proves an answer. No proof, no answer.</p></div>
+  <div class="cap"><h2>Bad config goes in the bin</h2><p>My config-upgrade agent makes small, checked changes, so one wrong key never reaches a live service.</p></div>
+  <div class="cap"><h2>From one user to the whole team</h2><p>I moved a code-generation tool to vLLM, and now everyone can use it at once.</p></div>
+  <div class="cap"><h2>Built by hand, to learn how it works</h2><p>MiniRAG is a full RAG pipeline with only numpy and FastAPI. PyTestGen writes Python tests, fully offline.</p></div>
+  <div class="cap"><h2>A shop for handmade crochet</h2><p>I designed and built the Bunaai Ghar website for a mother and daughter who crochet.</p></div>
+  <div class="cap"><h2>Your stop. Say hi!</h2><p class="s">I'm open to ML engineering roles.</p><div class="go"><a class="btn" href="#contact">Email me</a><a href="resume.pdf">Read my resume</a></div></div>
+  <button id="auto" type="button">Pause the drive</button>
+</div></header>
 
-/* ---------- ring of work ---------- */
-.work{height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.stage{position:relative;height:min(60vh,520px);perspective:1500px;perspective-origin:50% 40%}
-.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.card{position:absolute;width:var(--cw,340px);height:calc(var(--cw,340px)*1.12);left:calc(var(--cw,340px)/-2);top:calc(var(--cw,340px)*-.56);
-  border-radius:22px;background:var(--paper-2);box-shadow:0 30px 70px -30px rgba(40,24,120,.45),0 0 0 1px rgba(143,124,255,.08);overflow:hidden;
-  backface-visibility:hidden;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .3s}
-.card:hover{box-shadow:0 40px 80px -30px rgba(143,124,255,.6),0 0 0 2px var(--violet)}
-.card .vis{position:relative;flex:1;min-height:0;overflow:hidden;background:#2a2350;color:#d9d2fd}
-.card .txt{padding:1rem 1.15rem 1.15rem;display:grid;gap:.2rem}
-.card .txt small{font:500 .68rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
-.card .txt small em{font-style:normal;color:var(--violet)}
-.card h3{margin:0;font:800 1.35rem/1.1 var(--f-sans);letter-spacing:-.03em}
-.card p{margin:0;font-size:.86rem;color:var(--mute);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .stat{font:800 1.05rem var(--f-sans);color:var(--violet);letter-spacing:-.02em}
-.work .hd{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.5rem}
-.work .hd p{margin:0;color:var(--mute);font-size:.9rem;max-width:22em;text-align:right}
-.work .count{font:500 .75rem var(--f-mono);color:var(--violet)}
-/* card visuals */
-.v-graph svg{position:absolute;inset:0;width:100%;height:100%}
-.v-cite{position:absolute;left:.8rem;bottom:.8rem;font:500 .68rem var(--f-mono);background:var(--violet);color:#fff;padding:.3rem .5rem;border-radius:6px}
-.v-code{position:absolute;inset:0;padding:1rem;font:500 .74rem/1.65 var(--f-mono);white-space:pre;color:#a99bf2}
-.v-code b{color:#fff;font-weight:500}.v-code i{font-style:normal;color:#ffb86b}
-.v-bars{position:absolute;inset:0;padding:1.4rem 1rem;display:flex;flex-direction:column;justify-content:center;gap:1rem;font:500 .72rem var(--f-mono)}
-.v-bars .t{height:28px;border-radius:6px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
-.v-bars .f{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,#a497f0,#c9befd)}
-.v-bars .bad .f{background:#e0605a}
-.v-bars .t span{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);color:#fff}
-.v-bars .bad .t span{left:calc(3% + .5rem);right:auto}
-.v-site{position:absolute;inset:0;background:#1c1917;padding:1rem;color:#f5efe6}
-.v-site small{font:600 .6rem var(--f-mono);letter-spacing:.28em;color:#d6a078}
-.v-site b{display:block;font:800 1.25rem/1.05 var(--f-sans);margin:.4rem 0 .8rem;letter-spacing:-.02em}
-.v-site .y{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
-.v-site .y i{aspect-ratio:3/4;border-radius:8px;background:repeating-radial-gradient(circle at 30% 30%,var(--a) 0 3px,var(--b) 3px 6px)}
-.v-dots canvas{position:absolute;inset:0;width:100%;height:100%}
-.v-term{position:absolute;inset:0;padding:1rem;font:500 .74rem/1.75 var(--f-mono);white-space:pre;color:#a99bf2}
-.v-term .p{color:#ffb86b}.v-term .ok{color:#8ef0c6}
-@media (max-width:820px){
-  .work{height:auto;min-height:0;padding-block:5rem 3rem}
-  .stage{height:auto;perspective:none}
-  .ring{position:static;width:auto;height:auto;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 1.5rem;transform:none!important}
-  .card{position:relative;left:auto;top:auto;flex:0 0 78vw;--cw:78vw;height:calc(78vw*1.15);transform:none!important;opacity:1!important;scroll-snap-align:center}
-  .work .hd{flex-direction:column;align-items:start}.work .hd p{text-align:left}
-}
+<main id="work">
+<section class="case band" id="qa" data-sec="Codebase Q&amp;A agent"><div class="in">
+  <div class="copy"><h2>Codebase Q&amp;A agent</h2><p class="kind">At Synchronoss</p>
+    <p class="s">Engineers ask plain-English questions about a large microservice codebase. It is more code than anyone can hold in their head, and a chatbot that guesses is worse than nothing.</p>
+    <p class="s">I split the knowledge across two stores. A relational store holds the exact structure, such as who calls what, and a vector store handles semantic search. Static analysis fills in links that parsing alone misses.</p>
+    <p class="s">A tool-calling agent on a self-hosted open model picks which store to query. Every answer must cite its evidence, and a validator rejects answers without it. I track quality with an eval suite generated from the code itself.</p>
+    <p class="with">Python, vLLM, PostgreSQL, vector search, reranking, FastAPI</p></div>
+  <div class="ask"><label for="q">Try the idea: ask this page about my work</label>
+      <form id="f"><input id="q" autocomplete="off" enterkeyhint="search" value="How do you stop hallucinated config?"><button>Ask</button></form>
+      <div class="ans" id="ans" aria-live="polite"></div><div class="try" id="try"></div>
+      <p class="how">A small real retriever (BM25, in your browser), not a chatbot. It quotes a sentence from this page or refuses.</p></div>
+</div></section>
 
-/* detail drawer */
-.drawer{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:var(--gut);background:rgba(23,22,28,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.drawer .box{width:min(640px,100%);max-height:86vh;overflow:auto;background:var(--paper-2);border-radius:24px;padding:clamp(1.4rem,4vw,2.4rem);box-shadow:0 40px 100px -30px rgba(40,24,120,.6);animation:pop .45s cubic-bezier(.2,.8,.1,1)}
-@keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}}
-.drawer h3{font:800 clamp(1.8rem,4vw,2.6rem)/1 var(--f-sans);letter-spacing:-.04em;margin:.5rem 0 1rem}
-.drawer dl{display:grid;gap:1rem;margin:1.2rem 0}
-.drawer dt{font:500 .7rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
-.drawer dd{margin:.2rem 0 0;color:#3b3848}
-.drawer .tags{display:flex;flex-wrap:wrap;gap:.35rem}
-.drawer .tags span{font:500 .72rem var(--f-mono);padding:.3rem .6rem;border-radius:999px;background:#e6e1fb;color:#6b5bd6}
-.drawer .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}
-.btn{font:700 .88rem var(--f-sans);padding:.8rem 1.25rem;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:#fff;display:inline-flex;gap:.5rem;align-items:center;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px);background:var(--violet)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--faint)}
-.btn.ghost:hover{color:#fff}
+<section class="case dark band" id="config" data-sec="Config-upgrade agent"><div class="in">
+  <div class="copy"><h2>Config-upgrade agent</h2><p class="kind">At Synchronoss</p>
+    <p class="s">Copying configuration changes between deployment environments by hand is slow, and one wrong key can take a service down.</p>
+    <p class="s">To stop hallucinated config, the model never rewrites YAML. It can only emit JSON Patch operations against a fixed schema, grounded in the real diff.</p>
+    <p class="s">The agent catches version drift and missing keys, and leaves each environment's overrides and comments intact. Every change is rendered, schema-checked, scanned for secrets and linted before it lands, with rollback if something fails.</p>
+    <p class="with">Python, JSON Patch, YAML, Helm, Kubernetes</p></div>
+  <figure><div class="diff" tabindex="0" role="group" aria-label="Example patch and resulting YAML"><pre><span class="t">The model writes this</span><span>{ "op": "replace", "path": "/image/tag",</span><span>  "value": "2.14.0" }</span><span>{ "op": "add", "path": "/env/RETRY_MAX",</span><span>  "value": "5" }</span></pre><pre><span class="t">The file changes only here</span><span>  image:</span><span class="d">-   tag: "2.13.0"</span><span class="a">+   tag: "2.14.0"</span><span>  env:</span><span class="c">    # raised for this environment, keep</span><span>    TIMEOUT_MS: "8000"</span><span class="a">+   RETRY_MAX: "5"</span></pre></div><figcaption>Example values, not a real environment.</figcaption></figure>
+</div></section>
 
-/* ---------- stack lines ---------- */
-.stack{padding-block:clamp(5rem,12vh,9rem)}
-.line{display:grid;grid-template-columns:1fr minmax(0,22em);gap:1rem 3rem;align-items:end;padding-block:1.4rem;border-top:1px solid #d8d3ea}
-.line:last-child{border-bottom:1px solid #d8d3ea}
-.line h4{margin:0;font:800 clamp(2rem,5.4vw,4.8rem)/.95 var(--f-sans);letter-spacing:-.045em}
-.line h4 .b{color:var(--faint)}
-.line p{margin:0;color:var(--mute);font-size:.95rem}
-@media (max-width:720px){.line{grid-template-columns:1fr}}
+<section class="case wide band" id="serving" data-sec="Team-scale model serving"><div class="in">
+  <div class="copy"><div><h2>Team-scale model serving</h2><p class="kind">At Synchronoss</p></div>
+    <div><p class="s">An internal code-generation tool worked for one person and broke as soon as more than a handful used it at once.</p>
+    <p class="s">I benchmarked several open code models and moved serving to vLLM for its continuous batching. Then I tested it well past the traffic we expected.</p>
+    <p class="s">Under full load it now holds the whole team with every request succeeding, and it plugs into the IDE where developers already write code.</p></div></div>
+  <figure><div class="lanes" id="lanes"></div><div class="simrow"><button type="button" id="shuf">Try other requests</button><figcaption>Why batching matters: the same 12 requests on 4 slots. Static batching waits for the longest request in each group. Continuous batching refills a slot the moment it frees up. A simulation, not a benchmark.</figcaption></div></figure>
+</div></section>
 
-/* ---------- contact ---------- */
-.contact{padding-block:clamp(4rem,10vh,7rem) clamp(5rem,12vh,8rem)}
-.contact .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
-.contact .grid > *{min-width:0}
-.avatar{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:1;cursor:pointer;margin-top:22%}
-.avatar::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0%,var(--lav) 70%);box-shadow:0 30px 70px -30px rgba(90,70,190,.45)}
-/* the cutout is taller than the circle; clipping only its bottom to the circle lets the head pop out of the top */
-.avatar .av-c{position:absolute;left:0;right:0;bottom:0;height:124.2%;clip-path:inset(0 round 0 0 50% 50% / 0 0 40.3% 40.3%);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.1,1)}
-.avatar:hover .av-c{transform:scale(1.03)}
-.avatar .pose{filter:none}
-.avatar.hi .pose.wave{opacity:1}.avatar.hi .pose.idle{opacity:0}
-.avatar.hi .av-c{animation:hi .9s cubic-bezier(.3,.7,.2,1)}
-.avatar-wrap{margin:0;justify-self:center;display:grid;justify-items:center;gap:.9rem;width:min(100%,380px)}
-.avatar-wrap figcaption{font:500 .68rem var(--f-mono);color:var(--mute);text-align:center}
-.contact h2{font:800 clamp(2.8rem,7.4vw,7rem)/.92 var(--f-sans);letter-spacing:-.05em;margin:.6rem 0 1.2rem}
-.contact h2 .hl{color:var(--violet)}
-.contact p{color:var(--mute);max-width:26em}
-.mail{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1.6rem 0 1rem}
-.mail code{font:500 clamp(.85rem,2.2vw,1.05rem) var(--f-mono);background:var(--paper-2);padding:.85rem 1rem;border-radius:14px;user-select:all;overflow-wrap:anywhere;box-shadow:inset 0 0 0 1px #dcd6ef}
-.links{display:flex;gap:.5rem;flex-wrap:wrap}
-footer{position:relative;z-index:2;padding:2rem var(--gut) 3rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font:500 .72rem var(--f-mono);color:var(--mute)}
-@media (max-width:820px){.contact .grid{grid-template-columns:1fr}.avatar-wrap{width:min(78%,300px);order:-1}}
+<section class="more band"><div class="in"><h2>On my own time</h2>
+  <article class="proj" id="minirag" data-sec="MiniRAG"><h3>MiniRAG</h3><p class="s">A full RAG pipeline from scratch with only numpy and FastAPI, no LangChain and no vector database. I wrote the chunking, embedding, cosine retrieval and generation steps by hand to understand each one.</p><a href="https://github.com/PrateekJanagouda/minirag">See the code</a></article>
+  <article class="proj" id="pytestgen" data-sec="PyTestGen"><h3>PyTestGen</h3><p class="s">A command-line tool that writes unit tests for any Python file. It runs a local LLaMA model through Ollama, fully offline, for code that can't be sent to an API.</p><a href="https://github.com/PrateekJanagouda/pytestgen">See the code</a></article>
+  <article class="proj" id="bunaai" data-sec="Bunaai Ghar"><h3>Bunaai Ghar</h3><p class="s">A website I designed and built for a mother and daughter who sell handmade crochet cardigans, bags and bouquets. Freelance client work, live now.</p><a href="https://www.bunaaighar.in/">Visit the site</a></article>
+</div></section>
+</main>
 
-/* ---------- embedding space (3D, WebGL) ---------- */
-.space{display:none;padding-block:clamp(3rem,8vh,6rem)}
-.has-space .space{display:block;z-index:61}  /* above the page vignette, below the nav */
-.sp-hd{display:flex;justify-content:space-between;align-items:end;gap:1rem 3rem;margin-bottom:1.6rem}
-.sp-hd h2{font:800 clamp(2rem,4.6vw,4.2rem)/1 var(--f-sans);letter-spacing:-.045em;margin:.6rem 0 0;color:#8d889e}
-.sp-hd h2 .hl{color:var(--violet)}
-.sp-hd p{margin:0;color:var(--mute);font-size:.92rem;max-width:24em}
-.sp-stage{position:relative;height:min(70vh,600px);min-height:440px;border-radius:28px;overflow:hidden;background:#17122f;box-shadow:0 50px 100px -40px rgba(40,24,120,.65),0 0 0 1px rgba(143,124,255,.12)}
-.sp-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.sp-stage canvas:active{cursor:grabbing}
-.sp-q{position:absolute;left:1.4rem;top:1.3rem;right:1.4rem;display:flex;gap:.8rem;align-items:center;pointer-events:none}
-.sp-q .eyebrow{color:rgba(217,210,253,.55)}
-.sp-q b{font:500 clamp(.82rem,1.5vw,.98rem) var(--f-mono);color:#fff;letter-spacing:-.01em}
-.sp-q b::after{content:"";display:inline-block;width:.5em;height:1.05em;margin-left:.15em;vertical-align:-.15em;background:#fff;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.sp-r{position:absolute;left:1.4rem;bottom:1.3rem;right:1.4rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:baseline;font:500 .74rem var(--f-mono);color:rgba(217,210,253,.7);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
-.sp-r.on{opacity:1;transform:none}
-.sp-r button{font:800 clamp(1.1rem,2.2vw,1.5rem)/1 var(--f-sans);letter-spacing:-.03em;border:0;background:none;color:#fff;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
-.sp-r button i{width:.55em;height:.55em;border-radius:50%;box-shadow:0 0 14px currentColor}
-.sp-r button:hover{text-decoration:underline;text-underline-offset:4px}
-.sp-r .stat{color:#fff;font-weight:700}
-.sp-l{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:.4rem;font:600 .72rem var(--f-sans);letter-spacing:.01em;color:rgba(236,232,255,.62);background:none;border:0;padding:.3rem .4rem;white-space:nowrap;cursor:pointer;transition:color .3s,opacity .3s;text-shadow:0 1px 8px rgba(10,6,30,.9)}
-.sp-l i{width:6px;height:6px;border-radius:50%;flex:none}
-.sp-l:hover,.sp-l.hit{color:#fff}
-.sp-hint{position:absolute;right:1.4rem;top:1.45rem;font:500 .64rem var(--f-mono);color:rgba(217,210,253,.4);pointer-events:none}
-@media (max-width:720px){.sp-hd{flex-direction:column;align-items:start}.sp-stage{height:480px;border-radius:20px}.sp-hint{display:none}.sp-l{font-size:.64rem}}
+<section class="bg band" id="background" data-sec="Background"><div class="in"><h2>Background</h2><div>
+  <p class="s">I joined Synchronoss as a machine learning intern in October 2024 and stayed on after the internship. My degree is in Artificial Intelligence and Data Science (B.E.), from Visvesvaraya Technological University, finished in 2025.</p>
+  <p class="s">On the AI side I work in Python with FastAPI, vLLM, Qdrant and PostgreSQL. On the services side I read and write Java and Spring Boot, and I ship with Docker and Kubernetes.</p>
+</div></div></section>
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
-  .loader{display:none}
-  .big .wd{opacity:1}
-}
-</style>
+<footer class="end band" id="contact"><div class="in"><h2>Hiring, or stuck on a hard LLM problem?</h2>
+  <a class="mail" id="mail" href="mailto:prateekjanagouda1008@gmail.com">prateekjanagouda1008@gmail.com</a>
+  <div class="go"><button class="btn" id="copy" type="button">Copy email</button><a href="resume.pdf">Resume</a><a href="https://www.linkedin.com/in/prateek-janagouda">LinkedIn</a><a href="https://github.com/PrateekJanagouda">GitHub</a></div>
+  <p class="foot">© 2026 Prateek N Janagouda, Bangalore</p>
+</div></footer>
 
-</head><body style="margin:0">
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
-
-<div class="loader" aria-hidden="true"><div class="bar"></div><div class="ln">Prateek<i></i>Janagouda</div></div>
-
-<header class="nav">
-  <a class="brand" href="#top">Prateek<i></i>J</a>
-  <nav class="pills mid" aria-label="Sections">
-    <a class="pill-a" href="#work">Work</a>
-    <a class="logo" href="#top" aria-label="Top">PJ</a>
-    <a class="pill-a" href="#stack">Stack</a>
-  </nav>
-  <div class="pills right">
-    <a class="pill-a" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-    <a class="pill-a" href="#contact">Email</a>
-    <a class="pill-a" href="https://linkedin.com/in/prateek-janagouda" target="_blank" rel="noopener">in</a>
-    <a class="pill-a" href="https://github.com/PrateekJanagouda" target="_blank" rel="noopener">GH</a>
-  </div>
-</header>
-
-<section class="hero" id="top">
-  <div class="fx back" aria-hidden="true"><div class="glow" id="glow"></div><div class="ring3d"></div><div class="ring3d r2"></div></div>
-  <div class="av" id="av" role="img" aria-label="3D avatar of Prateek, waving hello">
-    <div class="av-in"><div class="av-tilt" id="avTilt"><div class="av-breathe"><div class="av-bob">
-      <img class="pose idle" src="avatar-idle.webp" alt="" width="886" height="1100" fetchpriority="high" decoding="async">
-      <img class="pose wave" src="avatar-wave.webp" alt="" width="886" height="1100" decoding="async">
-    </div></div></div></div>
-  </div>
-  <div class="fx front" aria-hidden="true">
-  <span class="chipf" data-d="1.2" style="--k:0;left:14%;top:46%"><i style="--t:6s">top-k <b>= 6</b></i></span>
-  <span class="chipf" data-d="1.8" style="--k:1;right:15%;top:40%"><i style="--t:7s">vLLM · <b>continuous batching</b></i></span>
-  <span class="chipf far" data-d=".7" style="--k:2;left:27%;top:30%"><i style="--t:5.5s">∇L</i></span>
-  <span class="chipf" data-d="2.2" style="--k:3;right:27%;top:24%"><i style="--t:6.5s">cite <b>file:line ✓</b></i></span>
-  <span class="chipf far" data-d="1" style="--k:4;left:22%;top:62%"><i style="--t:7.5s">attn(Q,K,V)</i></span>
-  </div>
-  <div class="lead">Building LLM systems that <em>work in production.</em></div>
-  <div class="facts"><b>ML Engineer</b> · Synchronoss<br>Agentic RAG · vLLM · Agents<br>Bangalore, India<br><span class="open">Open to ML roles</span></div>
-  <h1 class="name" id="name" aria-label="Prateek Janagouda">
-    <span class="w" id="w1" aria-hidden="true">Prateek</span>
-    <span class="inset" aria-hidden="true"></span>
-    <span class="w" id="w2" aria-hidden="true">Janagouda</span>
-  </h1>
-  <div class="ctas">
-    <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
-    <a class="btn ghost" href="#work">See work</a>
-  </div>
-  <span class="ai-tag">✦ 3D avatar, AI-generated from my photo · tap to wave</span>
-  <div class="role">ML Engineer · chasing AI</div>
-</section>
-
-<section class="statement">
-  <div class="wrap">
-    <p class="big" id="stmt">Two years making LLMs <span class="chip">answer</span> with proof, and <span class="hl">scale</span> from one user to a whole team.</p>
-    <p class="sub">I'm Prateek, an ML engineer at Synchronoss in Bangalore. I build RAG, agents and LLM inference that our engineering team relies on.</p>
-  </div>
-  <i class="shape s-sphere" data-s="1.2" data-r="40" style="width:clamp(110px,15vw,230px);aspect-ratio:1;right:-3vw;top:6%"></i>
-  <i class="shape s-pill" data-s=".7" data-r="-30" style="width:clamp(130px,18vw,280px);aspect-ratio:2.2/1;right:16vw;bottom:-4%;transform:rotate(-24deg)"></i>
-  <i class="shape s-dot" data-s="1.8" data-r="90" style="width:clamp(26px,3vw,46px);aspect-ratio:2.2/1;left:46%;top:2%;transform:rotate(-28deg)"></i>
-  <i class="shape s-hex" data-s=".9" data-r="60" style="width:clamp(90px,11vw,170px);aspect-ratio:1;left:-2vw;bottom:2%"></i>
-</section>
-
-<section class="space" id="space" aria-label="My projects as an embedding space">
-  <div class="wrap">
-    <div class="sp-hd">
-      <div><div class="eyebrow">How a retriever sees my work</div><h2>My projects as an <span class="hl">embedding space.</span></h2></div>
-      <p>Each dot is a chunk of a real project, grouped by meaning. Watch a query pull its nearest neighbours. Drag to turn it, tap a cluster to open it.</p>
-    </div>
-    <div class="sp-stage" id="spStage">
-      <canvas id="space3d" aria-hidden="true"></canvas>
-      <div id="spLabels"></div>
-      <div class="sp-q"><span class="eyebrow">query</span><b id="spQ"></b></div>
-      <div class="sp-r" id="spR" aria-live="polite"></div>
-      <span class="sp-hint">drag to rotate</span>
-    </div>
-  </div>
-</section>
-
-<section class="titlefill" aria-label="Selected work">
-  <div class="wrap">
-    <h2 class="tf" id="tf"><span class="a">I help teams ship AI</span> <span class="b">that holds up:</span></h2>
-  </div>
-  <i class="shape s-ring" data-s="1.1" data-r="0" style="width:clamp(80px,9vw,140px);aspect-ratio:1;right:8vw;top:-10%"></i>
-  <i class="shape s-cube" data-s="1.5" data-r="120" style="width:clamp(60px,7vw,110px);aspect-ratio:1;right:28vw;bottom:-20%"></i>
-</section>
-
-<section class="work" id="work">
-  <div class="wrap hd">
-    <div><div class="eyebrow">Selected work</div><div class="count" id="count">01 / 06</div></div>
-    <p>Scroll to spin the ring. Tap a card for the problem, the decision, and the result.</p>
-  </div>
-  <div class="stage"><div class="ring" id="ring"></div></div>
-</section>
-
-<section class="stack" id="stack">
-  <div class="wrap">
-    <div class="eyebrow" style="margin-bottom:1.5rem">What I work in</div>
-    <div class="line"><h4>vLLM <span class="b">&amp; open models</span></h4><p>Serving open models fast. Continuous batching, guided decoding, load testing for real concurrency.</p></div>
-    <div class="line"><h4>RAG <span class="b">&amp; Agents</span></h4><p>Qdrant, Postgres, rerankers and tool-calling agents that must cite their evidence.</p></div>
-    <div class="line"><h4>Python <span class="b">&amp; Java</span></h4><p>FastAPI on the AI side, Spring Boot microservices on the other.</p></div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap grid">
-    <div>
-      <div class="eyebrow">Contact</div>
-      <h2>Still <span class="hl">chasing.</span><br>Run with me?</h2>
-      <p>Open to ML engineering roles and hard LLM problems: RAG, agents, inference.</p>
-      <div class="mail"><code id="email">prateekjanagouda1008@gmail.com</code><button class="btn" id="copy" type="button">Copy email</button></div>
-      <div class="links">
-        <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
-        <a class="btn ghost" href="https://github.com/PrateekJanagouda" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn ghost" href="https://linkedin.com/in/prateek-janagouda" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
-    </div>
-    <figure class="avatar-wrap">
-      <div class="avatar" id="outro" role="button" tabindex="0" aria-label="Wave">
-        <div class="av-c"><img class="pose idle" src="avatar-idle.webp" alt="" width="886" height="1100" loading="lazy"><img class="pose wave" src="avatar-wave.webp" alt="" width="886" height="1100" loading="lazy"></div>
-      </div>
-      <figcaption>✦ 3D avatar, AI-generated from my photo · tap to wave</figcaption>
-    </figure>
-      </div>
-</section>
-<footer><span>© 2026 Prateek N Janagouda</span><span>Bangalore, India</span></footer>
-
-<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
-  <div class="box">
-    <div class="eyebrow" id="dMeta"></div>
-    <h3 id="dTitle"></h3>
-    <dl id="dBody"></dl>
-    <div class="tags" id="dTags"></div>
-    <div class="row"><span id="dLink"></span><button class="btn" id="dClose" type="button">Close</button></div>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-(function(){
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
 const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
-/* ---------- projects ---------- */
-const P = [
-  { t:'Codebase Q&A agent', k:'Agentic RAG', m:'Work', x:'Every answer cited', one:'Plain-English questions about a large microservice codebase, answered with citations into the source. Used by engineers day to day.',
-    vis:`<div class="v-graph"><svg viewBox="0 0 300 220" aria-hidden="true">${(()=>{let s='',pts=[];for(let i=0;i<16;i++)pts.push([30+Math.random()*240,25+Math.random()*150]);pts.forEach((a,i)=>pts.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1])<80)s+=`<line x1="${a[0]|0}" y1="${a[1]|0}" x2="${b[0]|0}" y2="${b[1]|0}" stroke="#a497f0" stroke-opacity=".55"/>`}));pts.forEach((p,i)=>s+=`<circle cx="${p[0]|0}" cy="${p[1]|0}" r="${i%5?3.5:6}" fill="${i%5?'#c9befd':'#fff'}"/>`);return s})()}</svg><span class="v-cite">answer → cited file:line ✓</span></div>`,
-    p:'A large, long-lived codebase is more than anyone can hold in their head, and a chatbot that guesses is worse than nothing.',
-    d:'Exact facts and fuzzy meaning need different stores: a relational store for structure (who calls what), a vector store for semantic search. Static analysis fills in links that plain parsing misses.',
-    r:'A tool-calling agent on a self-hosted open model. Every answer must cite its evidence, and a validator rejects answers that do not. Quality is tracked against an automatically generated eval suite.',
-    tags:['Agentic RAG','vLLM','Vector search','PostgreSQL','Reranking','FastAPI'] },
-  { t:'Config-upgrade agent', k:'Config safety', m:'Work', x:'Patches, never rewrites', one:'An agent that carries configuration upgrades across deployment environments without hallucinated YAML.',
-    vis:`<div class="v-code">[
-  { <b>"op"</b>: <i>"replace"</i>,
-    <b>"path"</b>: <i>"/image/tag"</i>,
-    <b>"value"</b>: <i>"2.14.0"</i> },
-  { <b>"op"</b>: <i>"add"</i>,
-    <b>"path"</b>: <i>"/env/RETRY_MAX"</i>,
-    <b>"value"</b>: <i>"5"</i> }
-]
-✓ render       ✓ schema check
-✓ secrets scan ✓ lint</div>`,
-    p:'Copying config changes between environments by hand was slow and error-prone, and one wrong key can take a service down.',
-    d:'The model never rewrites YAML. It only emits RFC 6902 JSON Patch ops against a fixed schema, grounded in the real diff. Constrained output beats clever prompting.',
-    r:'Catches version drift and missing keys while keeping each environment\'s overrides and comments intact. Every change is rendered, schema-checked and linted before it lands, with rollback.',
-    tags:['Python','JSON Patch','YAML','Kubernetes','Validation'] },
-  { t:'One user → whole team', k:'Inference', m:'Work', x:'Full-team concurrency', one:'Moved an internal code-generation tool onto a production inference server so everyone could use it at once.',
-    vis:`<div class="v-bars"><div>concurrent load · success rate</div><div class="bad"><div>local server</div><div class="t"><div class="f" style="width:3%"></div><span>breaks early</span></div></div><div><div>vLLM</div><div class="t"><div class="f" style="width:100%"></div><span>whole team ✓</span></div></div></div>`,
-    p:'Load testing showed the local model server failing as soon as more than a handful of people used it at once.',
-    d:'Benchmarked several open code models, moved serving to vLLM for continuous batching, and load-tested with an async harness well past expected traffic.',
-    r:'Holds full-team concurrency with every request succeeding, and plugs into developers\' IDEs so they use it where they write code.',
-    tags:['vLLM','Ollama','Open code models','Load testing','IDE integration'] },
-  { t:'Bunaai Ghar', k:'Client website', m:'freelance', x:'Live site', one:'Storefront for a mother–daughter crochet studio.',
-    vis:`<div class="v-site"><small>BUNAAI GHAR</small><b>Handwoven<br>with love.</b><div class="y"><i style="--a:#d6a078;--b:#b9825c"></i><i style="--a:#8a9a7b;--b:#6f7f62"></i><i style="--a:#d98f8f;--b:#bb7474"></i></div><em style="position:absolute;right:.7rem;bottom:.6rem;font:500 .6rem JetBrains Mono,monospace;color:#a8a29e;font-style:normal">illustration</em></div>`,
-    p:'A small handmade brand selling cardigans, bags and bouquets needed a home online that felt as warm as the product.',
-    d:'Designed and built their website.',
-    r:'Live at bunaaighar.in. The card image is a simplified illustration; open the site to see the real thing.',
-    tags:['Web','Responsive','Client work'], link:'https://www.bunaaighar.in/' },
-  { t:'MiniRAG', k:'From scratch', m:'GitHub', x:'No LangChain, no ChromaDB', one:'A full RAG pipeline with only numpy and FastAPI.',
-    vis:`<div class="v-dots"><canvas data-dots></canvas></div>`,
-    p:'Frameworks hide the parts of RAG that matter: chunking, embedding, retrieval.',
-    d:'No LangChain, no ChromaDB. Chunking, nomic-embed-text embeddings, cosine-similarity retrieval and generation, all written by hand.',
-    r:'I understand every step of the pipeline I run in production.',
-    tags:['Python','numpy','FastAPI','nomic-embed'], link:'https://github.com/PrateekJanagouda/minirag' },
-  { t:'PyTestGen', k:'CLI tool', m:'GitHub', x:'Runs fully offline', one:'Writes unit tests for any Python file with a local LLaMA.',
-    vis:`<div class="v-term"><span class="p">$</span> pytestgen utils.py
-  model  llama · local
-  keys   none needed
-  ▸ reading functions
-  ▸ generating tests
-  <span class="ok">✓ wrote tests/test_utils.py</span></div>`,
-    p:'Writing tests is the chore everyone skips, and sending code to an API is not always allowed.',
-    d:'A CLI that runs a local LLaMA through Ollama, fully offline, with a syntax-highlighted terminal UI.',
-    r:'Point it at a file and it saves ready-to-run tests.',
-    tags:['Python','Ollama','LLaMA','CLI'], link:'https://github.com/PrateekJanagouda/pytestgen' }
-];
-const ring = $('ring');
-P.forEach((p,i) => {
-  const c = document.createElement('article'); c.className = 'card'; c.tabIndex = 0; c.setAttribute('role','button'); c.setAttribute('aria-label', p.t + ': details');
-  c.innerHTML = `<div class="vis">${p.vis}</div><div class="txt"><small><span>${p.k}</span><em>${p.m}</em></small><h3>${p.t}</h3><strong class="stat">${p.x}</strong><p>${p.one}</p></div>`;
-  const open = () => openDrawer(i);
-  c.addEventListener('click', open); c.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); open(); } });
-  ring.appendChild(c);
+/* ---------- retriever: BM25 over the sentences already on this page ---------- */
+const STOP = new Set('a an and any are as at be been by can could did do does for from had has have he him his how i if in into is it its just know me my of on or our over prateek she should so some tell than that the their them then there these they this to up us use used uses using was we were what when where which who why will with work worked works would you your about new experience'.split(' '));
+// words people ask with -> words this page uses
+const SYN = { job:'role', hire:'role', hiring:'role', available:'role', located:'based', location:'based', city:'based', college:'degree', university:'degree', education:'degree', study:'degree', studied:'degree', offline:'offline', scale:'load', concurrency:'load', concurrent:'load', traffic:'load', users:'load', configuration:'config', helm:'config', yaml:'yaml', hallucination:'hallucinated', hallucinations:'hallucinated', hallucinate:'hallucinated', hallucinating:'hallucinated', evaluate:'eval', evaluation:'eval', citation:'cite', citations:'cite', website:'website', freelancing:'freelance', serve:'serving', inference:'serving', testing:'tests' };
+const stem = w => { w = w.replace(/s$/, ''); return w.length > 4 ? w.replace(/(ing|ed|e)$/, '') : w.replace(/e$/, ''); };
+const toks = s => (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w)).map(w => stem(SYN[w] || w));
+
+const docs = [];
+document.querySelectorAll('.s').forEach(p => {
+  const sec = p.closest('[data-sec]').dataset.sec, parts = p.textContent.match(/.+?[.!?](?=\s|$)\s*/g) || [p.textContent];
+  p.textContent = '';
+  parts.forEach((t, i) => { const n = el('span', '', t); n.id = 's' + docs.length; p.append(n);
+    const tf = {}; toks(t).forEach(w => tf[w] = (tf[w] || 0) + 1); const len = toks(t).length;
+    toks(sec).forEach(w => tf[w] = (tf[w] || 0) + (i ? .4 : 1));  // a sentence also inherits its heading, mostly the opening one
+    docs.push({ n, sec, text: t.trim(), tf, len }); });
 });
-// MiniRAG cosine dots
-document.querySelectorAll('[data-dots]').forEach(cv => {
-  const g = cv.getContext('2d'); const pts = Array.from({length:60},()=>({x:Math.random(),y:Math.random()}));
-  const q = {x:.62,y:.42};
-  const draw = t => { const r = cv.getBoundingClientRect(); if (!r.width) return requestAnimationFrame(draw);
-    cv.width = r.width*1.5; cv.height = r.height*1.5; g.setTransform(1.5,0,0,1.5,0,0);
-    const qx = q.x + Math.sin(t/1400)*.12, qy = q.y + Math.cos(t/1700)*.1;
-    const near = pts.map(p => [p, Math.hypot(p.x-qx, p.y-qy)]).sort((a,b)=>a[1]-b[1]).slice(0,4);
-    near.forEach(([p]) => { g.strokeStyle='rgba(201,190,253,.7)'; g.beginPath(); g.moveTo(qx*r.width,qy*r.height); g.lineTo(p.x*r.width,p.y*r.height); g.stroke(); });
-    pts.forEach(p => { const n = near.some(x=>x[0]===p); g.fillStyle = n ? '#fff' : 'rgba(169,155,242,.55)'; g.beginPath(); g.arc(p.x*r.width,p.y*r.height,n?4:2.5,0,7); g.fill(); });
-    g.fillStyle='#ffb86b'; g.beginPath(); g.arc(qx*r.width,qy*r.height,6,0,7); g.fill();
-    g.font='500 10px JetBrains Mono, monospace'; g.fillStyle='#ffb86b'; g.fillText('query', qx*r.width+9, qy*r.height+4);
-    if (!reduce) requestAnimationFrame(draw); };
-  requestAnimationFrame(draw);
-});
-
-/* drawer */
-const drawer = $('drawer'); let lastFocus = null;
-function openDrawer(i){
-  const p = P[i]; lastFocus = document.activeElement;
-  $('dMeta').textContent = p.k + ' · ' + p.m; $('dTitle').textContent = p.t;
-  $('dBody').innerHTML = `<div><dt>Problem</dt><dd>${p.p}</dd></div><div><dt>Decision</dt><dd>${p.d}</dd></div><div><dt>Result</dt><dd>${p.r}</dd></div>`;
-  $('dTags').innerHTML = p.tags.map(t=>`<span>${t}</span>`).join('');
-  $('dLink').innerHTML = p.link ? `<a class="btn ghost" href="${p.link}" target="_blank" rel="noopener">Open ↗</a>` : '';
-  drawer.hidden = false; $('dClose').focus(); window.__lenis && window.__lenis.stop();
-}
-window.__projects = P; window.__openProject = openDrawer;
-const closeDrawer = () => { drawer.hidden = true; window.__lenis && window.__lenis.start(); lastFocus && lastFocus.focus(); };
-$('dClose').addEventListener('click', closeDrawer);
-drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
-
-/* copy email */
-const cb = $('copy');
-cb.addEventListener('click', () => {
-  const el = $('email'); const sel = () => { const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); cb.textContent='Selected, press Ctrl+C'; };
-  try { navigator.clipboard.writeText(el.textContent).then(()=>{cb.textContent='Copied';setTimeout(()=>cb.textContent='Copy email',1600);}, sel); } catch(e){ sel(); }
-});
-
-
-/* ---------- avatar: wave on arrival, on hover/tap; tilt + parallax with the cursor ---------- */
-const av = $('av'), outro = $('outro');
-const wave = el => { if (el.classList.contains('hi')) return; el.classList.add('hi'); setTimeout(() => el.classList.remove('hi'), 2300); };
-setTimeout(() => wave(av), reduce ? 0 : 1900);
-let lastHover = 0;
-av.addEventListener('pointerenter', () => { if (performance.now() - lastHover > 4000) { lastHover = performance.now(); wave(av); } });
-av.addEventListener('click', () => wave(av));
-outro.addEventListener('click', () => wave(outro));
-outro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wave(outro); } });
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setTimeout(() => wave(outro), 400); o.disconnect(); } }, { threshold: .6 }).observe(outro);
-(function tilt(){
-  if (reduce) return;
-  const t = $('avTilt'), glow = $('glow'), chips = [...document.querySelectorAll('.chipf')];
-  let tx = 0, ty = 0, x = 0, y = 0, auto = true;
-  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; auto = false; tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
-  const loop = now => {
-    if (auto) { tx = Math.sin(now / 2600) * .25; ty = Math.cos(now / 3400) * .12; }  // touch: a slow idle sway
-    x += (tx - x) * .06; y += (ty - y) * .06;
-    if (scrollY < innerHeight) {
-      t.style.transform = `rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg) translate3d(${(x * 14).toFixed(1)}px,0,0)`;
-      glow.style.transform = `translate(${(-x * 60).toFixed(1)}px,${(-y * 40).toFixed(1)}px)`;
-      chips.forEach(c => { const d = +c.dataset.d; c.style.transform = `translate(${(x * 50 * d).toFixed(1)}px,${(y * 34 * d).toFixed(1)}px)`; });
-    }
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-})();
-
-/* ---------- kinetic name (words trade width on the wdth axis) ---------- */
-['w1','w2'].forEach(id => { const el = $(id); el.innerHTML = [...el.textContent].map((c,i)=>`<span style="--i:${i+(id==='w2'?7:0)}">${c}</span>`).join(''); });
-(function kinetic(){
-  const h1 = $('name'), w1 = $('w1'), w2 = $('w2'), MIN = 55, MAX = 145, AX = []; for (let a=MIN;a<=MAX;a+=10) AX.push(a);
-  let T1=[],T2=[],ready=false;
-  const measure = () => { const pr = document.createElement('span');
-    pr.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-weight:800;font-size:100px;letter-spacing:-.02em;font-family:'+getComputedStyle(h1).fontFamily;
-    document.body.appendChild(pr);
-    const run = w => AX.map(a => { pr.style.fontVariationSettings = `"wdth" ${a}`; pr.innerHTML = [...w].map(c=>`<span style="display:inline-block">${c}</span>`).join(''); return pr.getBoundingClientRect().width; });
-    T1 = run('Prateek'); T2 = run('Janagouda'); pr.remove(); ready = T1[0] > 0; };
-  const at = (T,a) => { const f=(a-MIN)/10, i=Math.min(T.length-2,Math.max(0,Math.floor(f))); return T[i]+(T[i+1]-T[i])*(f-i); };
-  let target=.5, mix=.5, t0=performance.now(), mouse=false;
-  addEventListener('pointermove', e => { if (e.pointerType==='mouse'){ mouse=true; target=e.clientX/innerWidth; } });
-  const tick = now => {
-    if (ready) {
-      if (!mouse) target = .5 + Math.sin((now-t0)/1700)*.42;
-      mix += (target-mix)*.07;
-      const a1 = MIN+(MAX-MIN)*(1-mix), a2 = MIN+(MAX-MIN)*mix;
-      w1.style.fontVariationSettings = `"wdth" ${a1.toFixed(1)}`; w2.style.fontVariationSettings = `"wdth" ${a2.toFixed(1)}`;
-      const W = h1.clientWidth;
-      if (innerWidth > 720) { w1.style.fontSize = w2.style.fontSize = ''; const inset = Math.max(90, Math.min(W*.5, av.offsetWidth*.92));  // gap sized to the avatar, arm included
-        h1.style.fontSize = Math.min(W*.3,(W-inset)/(at(T1,a1)+at(T2,a2))*100)+'px'; }
-      else { h1.style.fontSize=''; w1.style.fontSize=(W/at(T1,a1)*98)+'px'; w2.style.fontSize=(W/at(T2,a2)*98)+'px'; }
-    }
-    if (!reduce) requestAnimationFrame(tick);
-  };
-  (document.fonts ? document.fonts.load('800 100px "Anybody"').then(()=>document.fonts.ready) : Promise.resolve()).then(()=>{ measure(); requestAnimationFrame(tick); });
-  addEventListener('resize', () => { if (reduce) requestAnimationFrame(tick); });
-})();
-
-/* ---------- background: faint neural net + drifting numbers ---------- */
-(function bg(){
-  const cv = $('bg'), g = cv.getContext('2d'); let W=0,H=0,d=1;
-  const N = innerWidth < 720 ? 38 : 70, nodes = [], glyphs = ['0.73','σ','∇L','softmax','attn','1e-4','QKᵀ','∑','0.98','tok/s','p(x)','ReLU'], nums = [];
-  const size = () => { d=Math.min(devicePixelRatio,1.5); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0); };
-  addEventListener('resize', size); size();
-  for (let i=0;i<N;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,p:Math.random()*6});
-  for (let i=0;i<16;i++) nums.push({x:Math.random()*W,y:Math.random()*H,s:glyphs[i%glyphs.length],v:.15+Math.random()*.3});
-  let mx=-999,my=-999; addEventListener('pointermove', e=>{mx=e.clientX;my=e.clientY;});
-  const frame = t => {
-    g.clearRect(0,0,W,H);
-    g.font='500 12px JetBrains Mono, monospace';
-    nums.forEach(n => { n.y -= n.v; if (n.y < -20) { n.y = H+20; n.x = Math.random()*W; } g.fillStyle='rgba(122,117,144,.22)'; g.fillText(n.s,n.x,n.y); });
-    for (const a of nodes){ a.x+=a.vx; a.y+=a.vy; if(a.x<0||a.x>W)a.vx*=-1; if(a.y<0||a.y>H)a.vy*=-1;
-      const dx=mx-a.x, dy=my-a.y, dd=dx*dx+dy*dy; if (dd<26000){ a.x+=dx*.004; a.y+=dy*.004; } }
-    for (let i=0;i<N;i++) for (let j=i+1;j<N;j++){ const a=nodes[i],b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,q=dx*dx+dy*dy;
-      if (q<17000){ g.strokeStyle=`rgba(143,124,255,${(.16*(1-q/17000)).toFixed(3)})`; g.lineWidth=1; g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.stroke(); } }
-    for (const a of nodes){ const pulse=.5+.5*Math.sin(t/700+a.p); g.fillStyle=`rgba(143,124,255,${(.25+pulse*.35).toFixed(2)})`; g.beginPath(); g.arc(a.x,a.y,1.6+pulse*1.4,0,7); g.fill(); }
-    if (!reduce) requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-})();
-
-/* ---------- ring geometry ---------- */
-const cards = [...ring.children], STEP = 30;  // degrees between cards
-let R = 600, ringAngle = 0;
-const layoutRing = () => {
-  const cw = Math.min(360, Math.max(260, innerWidth*.24)); ring.style.setProperty('--cw', cw+'px');
-  cards.forEach(c => c.style.setProperty('--cw', cw+'px'));
-  R = (cw/2) / Math.tan((STEP/2)*Math.PI/180) * 1.04;
-  setRing(ringAngle);
+const avg = docs.reduce((a, d) => a + d.len, 0) / docs.length;
+const idf = w => { const n = docs.filter(d => d.tf[w]).length; return Math.log(1 + (docs.length - n + .5) / (n + .5)); };
+const search = q => {
+  const terms = [...new Set(toks(q))], total = terms.reduce((a, w) => a + idf(w), 0);
+  return docs.map(d => { let score = 0, seen = 0;
+    terms.forEach(w => { const f = d.tf[w]; if (!f) return; seen += idf(w); score += idf(w) * f * 2.2 / (f + 1.2 * (.25 + .75 * d.len / avg)); });
+    return { d, score, cover: total ? seen / total : 0 }; }).filter(r => r.score).sort((a, b) => b.score - a.score);
 };
-function setRing(a){
-  ringAngle = a;
-  if (innerWidth <= 820) return;
-  ring.style.transform = `translateZ(${-R}px) rotateY(${a}deg)`;
-  cards.forEach((c,i) => { const rel = i*STEP + a; const v = Math.max(0, 1 - Math.abs(rel)/80);
-    c.style.transform = `rotateY(${i*STEP}deg) translateZ(${R}px)`; c.style.opacity = v.toFixed(3); c.style.pointerEvents = v > .5 ? 'auto' : 'none'; });
-  const idx = Math.min(cards.length-1, Math.max(0, Math.round(-a/STEP)));
-  $('count').textContent = String(idx+1).padStart(2,'0') + ' / ' + String(cards.length).padStart(2,'0');
+
+let marked = null;
+const show = d => { if (marked) marked.replaceWith(...marked.childNodes); marked = el('mark'); marked.append(...d.n.childNodes); d.n.append(marked); };
+const source = (d, text) => { const a = el('a', '', text); a.href = '#' + d.n.id;
+  a.addEventListener('click', e => { e.preventDefault(); show(d); d.n.scrollIntoView({ block: 'center' }); }); return a; };
+const ask = q => {
+  const out = $('ans'), hits = search(q); out.textContent = '';
+  if (!q.trim()) { out.append(el('p', '', 'Type a question, or pick one below.')); return; }
+  if (!hits.length || hits[0].cover < .34) {   // too little of the question is covered: refuse instead of guessing
+    out.append(el('p', 'none', 'No evidence on this page, so no answer.'));
+    const p = el('p', 'from'), a = el('a', '', 'Ask me directly'); a.href = '#contact'; p.append(a); out.append(p); return; }
+  const top = hits[0].d, quote = el('q'); quote.append(el('mark', '', top.text));
+  const from = el('p', 'from'); from.append(source(top, 'See it in ' + top.sec));
+  const list = el('ul', 'next'); list.setAttribute('aria-label', 'Next best matches');
+  hits.slice(1, 3).forEach(h => { const li = el('li'), bar = el('i'), fill = el('b'); fill.style.width = h.score / hits[0].score * 100 + '%'; bar.append(fill); li.append(bar, source(h.d, h.d.text)); list.append(li); });
+  out.append(quote, from, list);
+};
+$('f').addEventListener('submit', e => { e.preventDefault(); ask($('q').value); });
+['Why two stores?', 'Did it hold up under load?', 'Is he open to a new job?', 'What is his favourite film?'].forEach(t => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => { $('q').value = t; ask(t); }); $('try').append(b); });
+ask($('q').value);
+
+/* ---------- batching simulation: same requests, same slots, two schedulers ---------- */
+let jobs = [3, 9, 2, 5, 4, 2, 7, 3, 2, 6, 3, 4];
+const SLOTS = 4;
+const fixed = () => { let t = 0; const out = []; for (let i = 0; i < jobs.length; i += SLOTS) { const g = jobs.slice(i, i + SLOTS); g.forEach((n, s) => out.push([s, t, n, i + s])); t += Math.max(...g); } return [out, t]; };
+const flowing = () => { const free = Array(SLOTS).fill(0), out = []; jobs.forEach((n, i) => { const s = free.indexOf(Math.min(...free)); out.push([s, free[s], n, i]); free[s] += n; }); return [out, Math.max(...free)]; };
+const lanes = () => { const a = fixed(), b = flowing(), max = Math.max(a[1], b[1]); $('lanes').textContent = '';
+  [['Static batching', a, ''], ['Continuous batching', b, 'hot']].forEach(([name, [bars, t], cls]) => { const box = el('div', cls), h = el('h3', '', name); h.append(el('span', '', 'done after ' + t + ' steps')); box.append(h);
+    for (let s = 0; s < SLOTS; s++) { const row = el('div', 'lane'); bars.filter(x => x[0] === s).forEach(([, at, n, i]) => { const k = el('i', '', i + 1); k.style.left = at / max * 100 + '%'; k.style.width = n / max * 100 + '%'; row.append(k); }); box.append(row); }
+    $('lanes').append(box); }); };
+$('shuf').addEventListener('click', () => { jobs = jobs.map(() => 2 + Math.floor(Math.random() ** 2 * 9)); lanes(); });
+lanes();
+
+/* ---------- copy email ---------- */
+$('copy').addEventListener('click', async () => { const b = $('copy');
+  try { await navigator.clipboard.writeText($('mail').textContent); b.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('mail')); b.textContent = 'Selected, press Ctrl+C'; }
+  setTimeout(() => b.textContent = 'Copy email', 1800); });
 }
-addEventListener('resize', layoutRing); layoutRing();
-
-/* ---------- statement words ---------- */
-const stmt = $('stmt');
-[...stmt.childNodes].forEach(n => {
-  if (n.nodeType === 3) { const f = document.createDocumentFragment();
-    n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const s=document.createElement('span'); s.className='wd'; s.textContent=t; f.appendChild(s); } });
-    n.replaceWith(f); }
-  else n.classList.add('wd');
-});
-
-/* ---------- motion: Lenis smooth scroll + GSAP ScrollTrigger ---------- */
-if (reduce || !window.gsap || !window.ScrollTrigger) { document.querySelectorAll('.big .wd').forEach(w=>w.style.opacity=1); return; }
-gsap.registerPlugin(ScrollTrigger);
-if (window.Lenis) {
-  const lenis = new Lenis({ lerp:.09, smoothWheel:true }); window.__lenis = lenis;
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = document.querySelector(a.getAttribute('href')); if (el){ e.preventDefault(); lenis.scrollTo(el, {offset:0}); } }));
-}
-
-// avatar sinks and shrinks as you leave the hero; the glow and rings drift up
-gsap.to('#av', { yPercent:14, scale:.86, ease:'none', scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true } });
-gsap.to('.hero .fx', { y:-120, opacity:0, ease:'none', scrollTrigger:{ trigger:'.hero', start:'10% top', end:'80% top', scrub:true } });
-gsap.to(['#name','.hero .lead','.hero .facts','.hero .role','.hero .ctas','.ai-tag'], { yPercent:-60, opacity:0, ease:'none', scrollTrigger:{ trigger:'.hero', start:'20% top', end:'90% top', scrub:true } });
-
-// statement words light up one by one
-gsap.to('.big .wd', { opacity:1, stagger:.12, ease:'none', scrollTrigger:{ trigger:'#stmt', start:'top 80%', end:'bottom 45%', scrub:true } });
-
-// title fill: faint second half darkens
-gsap.fromTo('#tf .b', { color:'#c4bfd6' }, { color:'#8f7cff', ease:'none', scrollTrigger:{ trigger:'#tf', start:'top 85%', end:'top 40%', scrub:true } });
-
-// soft shapes drift at their own speeds
-document.querySelectorAll('.shape').forEach(s => {
-  const sp = parseFloat(s.dataset.s||1), r = parseFloat(s.dataset.r||0);
-  gsap.to(s, { y: -240*sp, rotation: '+=' + r, ease:'none', scrollTrigger:{ trigger:s.parentElement, start:'top bottom', end:'bottom top', scrub:true } });
-});
-
-// stack lines fill in
-document.querySelectorAll('.line h4 .b').forEach(b => gsap.fromTo(b, {color:'#c4bfd6'}, {color:'#17161c', ease:'none', scrollTrigger:{ trigger:b, start:'top 85%', end:'top 50%', scrub:true }}));
-
-// the ring spins while the section is pinned (desktop only)
-ScrollTrigger.matchMedia({
-  '(min-width: 821px)': () => {
-    const st = { a: 0 };
-    gsap.to(st, { a: -(cards.length-1)*STEP, ease:'none', onUpdate: () => setRing(st.a),
-      scrollTrigger:{ trigger:'#work', start:'top top', end:'+=' + (cards.length*55) + '%', pin:true, scrub:.6, anticipatePin:1 } });
-  }
-});
-
-
-})();
 </script>
-
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-/* ---------- embedding space: projects as glowing clusters of chunks; a query retrieves its real top-k ----------
-   Only shown once WebGL is up (html.has-space), so without it the page is unchanged. */
-import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-
-const P = window.__projects, stage = document.getElementById('spStage'), cv = document.getElementById('space3d');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 720;
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' });  // throws without WebGL
-const PR = Math.min(devicePixelRatio, small ? 1.5 : 2);
-renderer.setPixelRatio(PR);
-document.documentElement.classList.add('has-space');
-window.ScrollTrigger && ScrollTrigger.refresh();
-
-const BG = 0x17122f;
-const scene = new THREE.Scene(); scene.background = new THREE.Color(BG);
-const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
-const world = new THREE.Group(); scene.add(world);
-
-/* seeded RNG: same "embedding" on every visit */
-let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
-
-/* one hue per project, all in the site's violet family so it reads as one system */
-const HUE = ['#9d8cff', '#6fb7ff', '#ffb38a', '#ff8fc8', '#7fe3cf', '#c99bff'].map(c => new THREE.Color(c));
-// related work sits closer: Codebase Q&A ↔ MiniRAG, Inference ↔ PyTestGen
-const C = [[-2.9, .9, .3], [.2, 1.7, -1.3], [3.0, .5, .4], [.9, -1.8, 1.4], [-2.0, -1.3, -.9], [2.2, -1.5, -1.1]].map(a => new THREE.Vector3(...a));
-
-const PER = small ? 90 : 150, NOISE = small ? 60 : 110;
-const pts = [], owner = [], col = [], sizes = [], start = [], rand = [];
-C.forEach((c, k) => { for (let i = 0; i < PER; i++) {
-  // anisotropic blobs with a dense core look like real UMAP clusters, not spheres of noise
-  const r = Math.pow(rnd(), 1.6) * 1.15, v = new THREE.Vector3(gauss(), gauss() * .75, gauss() * .9).normalize().multiplyScalar(r).add(c);
-  pts.push(v); owner.push(k);
-  const h = HUE[k].clone().offsetHSL((rnd() - .5) * .03, 0, (rnd() - .5) * .12); col.push(h.r, h.g, h.b);
-  sizes.push(.6 + rnd() * .9 + (r < .3 ? .5 : 0));
-}});
-for (let i = 0; i < NOISE; i++) { pts.push(new THREE.Vector3(gauss() * 3.4, gauss() * 2, gauss() * 1.8)); owner.push(-1); col.push(.45, .42, .7); sizes.push(.35 + rnd() * .4); }
-pts.forEach(() => { const v = new THREE.Vector3(gauss(), gauss(), gauss()).multiplyScalar(.25); start.push(v.x, v.y, v.z); rand.push(rnd() * 6.28); });
-const N = pts.length, hi = new Float32Array(N), hiT = new Float32Array(N);
-
-const geo = new THREE.BufferGeometry().setFromPoints(pts);
-geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-geo.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1));
-geo.setAttribute('start', new THREE.Float32BufferAttribute(start, 3));
-geo.setAttribute('rand', new THREE.Float32BufferAttribute(rand, 1));
-geo.setAttribute('hi', new THREE.BufferAttribute(hi, 1));
-const U = { uTime: { value: 0 }, uMix: { value: reduce ? 1 : 0 }, uScale: { value: 1 } };
-const pointMat = new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  vertexShader: `
-    attribute vec3 color; attribute float size, rand, hi; attribute vec3 start;
-    uniform float uTime, uMix, uScale; varying vec3 vC; varying float vA;
-    void main(){
-      float m = 1. - pow(1. - clamp(uMix * 1.15 - rand * .025, 0., 1.), 3.);
-      vec3 p = mix(start, position, m) + .04 * vec3(sin(uTime*.7+rand*3.), cos(uTime*.6+rand*2.), sin(uTime*.5+rand));
-      vec4 mv = modelViewMatrix * vec4(p, 1.);
-      float tw = .85 + .15 * sin(uTime * 1.7 + rand * 5.);
-      gl_PointSize = size * tw * (1. + hi * 1.8) * uScale * (26. / -mv.z);
-      gl_Position = projectionMatrix * mv;
-      vC = mix(color, vec3(1.), hi * .85);
-      vA = mix(.35, 1., smoothstep(16., 7., -mv.z)) * (.75 + hi * .5);
-    }`,
-  fragmentShader: `
-    varying vec3 vC; varying float vA;
-    void main(){
-      float d = length(gl_PointCoord - .5);
-      float glow = smoothstep(.5, .0, d), core = smoothstep(.16, .0, d);
-      gl_FragColor = vec4(vC * (glow * .55 + core * .9), (glow * .6 + core) * vA);
-    }` });
-world.add(new THREE.Points(geo, pointMat));
-
-/* inside each cluster, wire every chunk to its 2 nearest siblings: the kNN graph a retriever actually walks */
-const seg = [], segC = [];
-for (let i = 0; i < N; i++) { if (owner[i] < 0) continue;
-  const near = []; for (let j = 0; j < N; j++) if (j !== i && owner[j] === owner[i]) near.push([j, pts[i].distanceToSquared(pts[j])]);
-  near.sort((a, b) => a[1] - b[1]).slice(0, 2).forEach(([j, d]) => { if (j < i || d > .12) return;  // short edges only: a tidy core, no stray hairs seg.push(pts[i].x, pts[i].y, pts[i].z, pts[j].x, pts[j].y, pts[j].z);
-    const h = HUE[owner[i]]; segC.push(h.r, h.g, h.b, h.r, h.g, h.b); }); }
-const graphGeo = new THREE.BufferGeometry(); graphGeo.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3)); graphGeo.setAttribute('color', new THREE.Float32BufferAttribute(segC, 3));
-const graph = new THREE.LineSegments(graphGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-world.add(graph);
-
-/* far dust for depth */
-const dust = new Float32Array(600 * 3); for (let i = 0; i < 600; i++) { const v = new THREE.Vector3(gauss(), gauss(), gauss()).normalize().multiplyScalar(14 + rnd() * 10); dust.set([v.x, v.y, v.z], i * 3); }
-const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(dust, 3));
-scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x8f7cff, size: .05, transparent: true, opacity: .35, depthWrite: false })));
-
-/* query: a white star + beams to its top-k */
-const K = 6;
-const qGeo = new THREE.BufferGeometry(); qGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3));
-const qMat = new THREE.ShaderMaterial({ uniforms: { uTime: U.uTime, uScale: U.uScale, uOn: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  vertexShader: `uniform float uTime, uScale, uOn; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); gl_PointSize = (9. + sin(uTime*4.)*1.2) * uOn * uScale * (26. / -mv.z); gl_Position = projectionMatrix * mv; }`,
-  fragmentShader: `void main(){ vec2 q = gl_PointCoord - .5; float d = length(q); float a = smoothstep(.5,0.,d)*.5 + smoothstep(.09,0.,d) + smoothstep(.5,0.,abs(q.x)*14.+d)*.0 ;
-    float flare = (smoothstep(.02,0.,abs(q.x)) + smoothstep(.02,0.,abs(q.y))) * smoothstep(.5,.0,d) * .7; gl_FragColor = vec4(vec3(1.,.97,.92), a + flare); }` });
-const qPt = new THREE.Points(qGeo, qMat); world.add(qPt);
-const beamGeo = new THREE.BufferGeometry(); beamGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(K * 6), 3));
-const beams = new THREE.LineSegments(beamGeo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-world.add(beams);
-
-/* labels: DOM buttons tracked to clusters — crisp text, keyboard-accessible */
-const labelsEl = document.getElementById('spLabels');
-const labels = C.map((c, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sp-l';
-  b.innerHTML = `<i style="background:#${HUE[k].getHexString()};box-shadow:0 0 10px #${HUE[k].getHexString()}"></i>${P[k].t}`;
-  b.addEventListener('click', () => window.__openProject(k)); labelsEl.appendChild(b); return b; });
-
-/* post: soft bloom is what makes additive points read as light instead of dots */
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .85, .55, .05); composer.addPass(bloom);
-composer.addPass(new OutputPass());
-
-const Q = [
-  ['which function calls this endpoint?', 0], ['propagate a config change safely', 1], ['serve the whole team at once', 2],
-  ['a rag pipeline with only numpy', 4], ['write unit tests for utils.py, offline', 5], ['a website for a crochet studio', 3]
-];
-const qEl = document.getElementById('spQ'), rEl = document.getElementById('spR');
-let qi = 0, qFrom = new THREE.Vector3(), qTo = new THREE.Vector3(), qPos = new THREE.Vector3(), qT = 1, hits = [], typeTimer, target = -1;
-let run = 0, running = false;  // run = token so a stale timeout from an earlier query can never write results
-const later = (id, ms, fn) => setTimeout(() => { if (id === run && running) fn(); }, ms);
-
-function runQuery() {
-  const id = ++run, [text, k] = Q[qi % Q.length]; qi++;
-  rEl.classList.remove('on'); hits = []; target = -1; hiT.fill(0);
-  labels.forEach(l => l.classList.remove('hit'));
-  let n = 0; clearInterval(typeTimer); qEl.textContent = '';
-  typeTimer = setInterval(() => { qEl.textContent = text.slice(0, ++n); if (n >= text.length) { clearInterval(typeTimer); later(id, 250, () => embed(k, id)); } }, reduce ? 0 : 30);
-}
-function embed(k, id) {
-  // "embed" the query near (not on) its cluster, then run an honest nearest-neighbour search
-  qFrom.copy(qT < 1 || qMat.uniforms.uOn.value ? qPos : new THREE.Vector3(0, 0, 3));
-  qTo.copy(C[k]).add(new THREE.Vector3(gauss(), gauss(), gauss()).multiplyScalar(.3));
-  qT = reduce ? 1 : 0; target = k;
-  hits = pts.map((p, i) => [i, p.distanceToSquared(qTo)]).sort((a, b) => a[1] - b[1]).slice(0, K).map(h => h[0]);
-  later(id, reduce ? 0 : 900, () => {
-    hits.forEach(i => hiT[i] = 1); labels[k].classList.add('hit');
-    const vote = hits.filter(i => owner[i] === k).length, hex = '#' + HUE[k].getHexString();
-    rEl.innerHTML = `<span>top-${K} · ${vote}/${K} chunks from</span><button type="button" style="color:${hex}"><i style="background:${hex}"></i><span style="color:#fff">${P[k].t} ↗</span></button><span class="stat">${P[k].x}</span>`;
-    rEl.querySelector('button').onclick = () => window.__openProject(k);
-    rEl.classList.add('on');
-    later(id, 4200, runQuery);  // next query only after this result has been read
-  });
-}
-
-/* orbit: drag to turn (horizontal-only on touch so the page still scrolls); slow drift otherwise */
-let yaw = .25, pitch = .12, vy = 0, drag = null, px = 0, py = 0;
-cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
-cv.addEventListener('pointermove', e => {
-  const r = cv.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5;
-  if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY };
-  vy = dx * .005; yaw += vy; if (e.pointerType === 'mouse') pitch = Math.max(-.6, Math.min(.6, pitch + dy * .003)); });
-const end = () => { drag = null; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-cv.addEventListener('pointerleave', () => { px = py = 0; });
-
-const Z = new THREE.Vector3(0, 0, 1); let roll = 0;
-const size = () => { const r = stage.getBoundingClientRect(); if (!r.width) return;
-  renderer.setSize(r.width, r.height, false); composer.setSize(r.width, r.height); bloom.setSize(r.width * PR, r.height * PR);
-  camera.aspect = r.width / r.height; roll = camera.aspect < .9 ? Math.PI / 2 : 0; camera.position.set(0, camera.aspect < .9 ? .7 : 0, camera.aspect < .9 ? 13.5 : 10.2); camera.updateProjectionMatrix();
-  U.uScale.value = r.height * PR / 520 * (camera.aspect < .9 ? 1.25 : 1); };
-new ResizeObserver(size).observe(stage); size();
-
-/* render only while on screen; the cluster "training" intro plays on first view */
-let visible = false, raf = 0, intro = reduce;
-new IntersectionObserver(([e]) => { visible = e.isIntersecting;
-  if (visible) { if (!running) { running = true; const id = ++run; later(id, intro ? 300 : 1600, runQuery); intro = true; } if (!raf) raf = requestAnimationFrame(frame); }
-  else { running = false; clearInterval(typeTimer); }
-}, { threshold: .2 }).observe(stage);
-
-const tmp = new THREE.Vector3(), t0 = performance.now(); let last = t0, introAt = 0;
-function frame(now) {
-  raf = 0; if (!visible) return;
-  const dt = Math.min(.05, (now - last) / 1000); last = now; const t = (now - t0) / 1000;
-  U.uTime.value = reduce ? 0 : t;
-  if (U.uMix.value < 1) { introAt = introAt || now; U.uMix.value = Math.min(1, (now - introAt) / 1900); }
-  graph.material.opacity += ((U.uMix.value >= 1 ? .22 : 0) - graph.material.opacity) * .04;
-
-  if (!drag) { vy *= .94; yaw += vy + (reduce ? 0 : dt * .05); }
-  world.rotation.set(pitch + py * .15, yaw + px * .25, 0); world.rotateOnWorldAxis(Z, roll); world.updateMatrixWorld();
-
-  if (target >= 0) {
-    if (qT < 1) qT = Math.min(1, qT + dt * 1.3);
-    const e = 1 - Math.pow(1 - qT, 3); qPos.lerpVectors(qFrom, qTo, e);
-    qPos.y += Math.sin(e * Math.PI) * .6;  // arc in, don't slide
-    qGeo.attributes.position.array.set([qPos.x, qPos.y, qPos.z]); qGeo.attributes.position.needsUpdate = true;
-    qMat.uniforms.uOn.value += (1 - qMat.uniforms.uOn.value) * .1;
-  }
-  let dirty = false; for (let i = 0; i < N; i++) { const d = hiT[i] - hi[i]; if (Math.abs(d) > .002) { hi[i] += d * .1; dirty = true; } }
-  if (dirty) geo.attributes.hi.needsUpdate = true;
-  const on = hits.length && qT >= 1 && hiT[hits[0]] > 0;
-  if (hits.length) { const a = beamGeo.attributes.position.array; hits.forEach((i, j) => a.set([qPos.x, qPos.y, qPos.z, pts[i].x, pts[i].y, pts[i].z], j * 6)); beamGeo.attributes.position.needsUpdate = true; }
-  beams.material.opacity += ((on ? .7 : 0) - beams.material.opacity) * .08;
-
-  const w = cv.clientWidth, h = cv.clientHeight;
-  C.forEach((c, k) => { tmp.copy(c).applyMatrix4(world.matrixWorld).project(camera);
-    const depth = THREE.MathUtils.clamp((1 - tmp.z) * 40, .25, 1);
-    labels[k].style.transform = `translate(${(tmp.x * .5 + .5) * w}px,${(-tmp.y * .5 + .5) * h - h * .1}px) translate(-50%,-50%)`;
-    labels[k].style.opacity = U.uMix.value < .9 ? 0 : (k === target ? 1 : depth); });
-
-  composer.render();
-  if (!reduce || drag || qT < 1) raf = requestAnimationFrame(frame);
-}
-if (reduce) cv.addEventListener('pointermove', () => { if (!raf && visible) raf = requestAnimationFrame(frame); });
-</script>
-
+<script type="importmap">{"imports":{"three":"./assets/three.min.js"}}</script>
+<script type="module" src="assets/world.js"></script>
 </body></html>
